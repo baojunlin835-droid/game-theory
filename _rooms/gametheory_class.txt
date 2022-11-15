@@ -1,0 +1,7 @@
+Arrow
+Harsanyi
+Milgrom
+Nash
+Roth
+Selten
+Shapley

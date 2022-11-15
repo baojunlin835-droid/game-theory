@@ -1,0 +1,16 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+    Production Stage
+{% endblock %}
+
+{% block content %}
+    <p>
+        Please enter an integer. This will represent your firm's production quantity.
+    <br>
+    </p>
+    {% formfield player.produce %}
+<br>
+    {% next_button %}
+{% endblock %}

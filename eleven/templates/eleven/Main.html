@@ -1,0 +1,15 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block title %}
+   11-20 Game
+{% endblock %}
+
+{% block content %}
+    <p>
+        What amount of money do you request?
+    </p>
+    {% formfields %}
+
+    {% next_button %}
+{% endblock %}

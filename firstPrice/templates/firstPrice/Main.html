@@ -1,0 +1,18 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block title %}
+    Auction
+{% endblock %}
+
+{% block content %}
+    The item up for auction has a value of {{player.item_value}} to you. You do not know the value of this item the other player.
+    <br><br>
+    You will now submit a bid for the item.
+    <br><br>
+    
+    {% formfields %}
+    <br>
+    {% next_button %}
+
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "global/Page.html" %}
+{% load otree static %}
+
+{% block title %}
+    Second Chance
+{% endblock %}
+
+{% block content %}
+    Your initial contract split did not match that of your partner. Please try again.
+    {%if player.contract == 'A and B'%}
+    With a contract between firms {{player.contract}}, there is a total profit of 90.<br><br>
+
+    Enter agreed upon merger profit distribution:<br>
+      {% formfields %}<br>
+      {% next_button %}
+
+    {% endif %}
+    {%if player.contract == 'A and C'%}
+    With a contract between firms {{player.contract}}, there is a total profit of 70.<br><br>
+
+    Enter agreed upon merger profit distribution:<br>
+      {% formfields %}<br>
+      {% next_button %}
+
+    {% endif %}
+    {%if player.contract == 'B and C'%}
+    With a contract between firms {{player.contract}}, there is a total profit of 40.<br><br>
+
+    Enter agreed upon merger profit distribution:<br>
+      {% formfields %}<br>
+      {% next_button %}
+    {% endif %}
+    {%if player.contract == 'A, B and C'%}
+    With a contract between firms {{player.contract}}, there is a total profit of 100.
+    <br><br>
+
+    Enter agreed upon merger profit distribution:<br>
+      {% formfields %}<br>
+      {% next_button %}
+    {% endif %}
+    <br><br>
+
+  {% endblock %}
