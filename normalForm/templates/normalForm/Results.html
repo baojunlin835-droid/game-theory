@@ -129,7 +129,14 @@
         </div>
     </div>
 
-
+    <style>
+        .input-group {
+            padding: 2rem;
+        }
+        .slider-label-text {
+            padding: 70px;
+        }
+    </style>
 
     {% if not subsession.end_round%}
         <p>
@@ -142,13 +149,12 @@
         
         <div class="input-group">
             <div class="input-group-prepend">
-                <span class="input-group-text" name = "left" id = "left">{% ifequal player.role "Row"%}Aay {% else %}One {% endifequal %}</span>&nbsp
+                <span class="slider-label-text" name = "left" id = "left">{{ if player.role == "Row" }} Aay {{ else }} One {{ endif }}</span>
+            </div>
+            <div class="input-group-append">
+                <span class="slider-label-text" name = "right" id = "right">{{ if player.role == "Row" }} Bee {{ else }} Two {{ endif }}</span>
             </div>
             <input type="range" name="slider" id = "slider" min="-2" max="2" step="1" class="form-range">
-            
-            <div class="input-group-append">
-                &nbsp<span class="input-group-text" name = "right" id = "right">{% ifequal player.role "Row"%}Bee {% else %}Two {% endifequal %}</span>
-            </div>
         </div>
         <br>
         <div style="margin-left: 1em;" class="input-group-append" >

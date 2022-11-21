@@ -68,6 +68,11 @@ class Group(BaseGroup):
 
 
 class Player(BasePlayer):
+
+    def live_auction(self, data):
+        return self.group.live_auction(self.id_in_group, data)
+
+
     my_page_timeout_seconds = models.IntegerField(initial = 300)
     offer_accepted = models.BooleanField()
     lottery_value = models.FloatField()

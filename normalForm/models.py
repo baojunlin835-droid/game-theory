@@ -55,7 +55,7 @@ class Player(BasePlayer):
 
     def vars_for_template(self):
         if self.session.config['display_all_history']:
-            if self.choice is None:  # for main page
+            if self.field_maybe_none("choice") is None:  # for main page
                 me_all = [p for p in self.in_previous_rounds()]
                 other_all = [p for p in self.other_player().in_previous_rounds()]
                 return {

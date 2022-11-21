@@ -77,11 +77,15 @@ class Subsession(BaseSubsession):
     def set_up(self):
         matrix = self.get_group_matrix()
         for p in matrix[0]:
-            p.group_type = 'Alpha'
-            p.personal_bonus = (R.randrange(0, 55))
+            for player in self.get_players():
+                if p == player.id_in_group:
+                    player.group_type = 'Alpha'
+                    player.personal_bonus = (R.randrange(0, 55))
         for p in matrix[1]:
-            p.group_type = 'Beta'
-            p.personal_bonus = (R.randrange(0, 55))
+            for player in self.get_players():
+                if p == player.id_in_group:
+                    player.group_type = 'Beta'
+                    player.personal_bonus = (R.randrange(0, 55))
 
     def set_payoffs(self):
         matrix = self.get_groups()

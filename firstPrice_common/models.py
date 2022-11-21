@@ -30,10 +30,10 @@ class Constants(BaseConstants):
 class Subsession(BaseSubsession):
     def creating_session(self):
         group_matrix = []
-        player = self.get_players()
+        players = self.get_players()
         ppg = self.session.config['players_per_group']
-        for i in range(0, len(player), ppg):
-            group_matrix.append(player[i:i+ppg])
+        for i in range(0, len(players), ppg):
+            group_matrix.append(players[i:i+ppg])
         self.set_group_matrix(group_matrix)
         
 
@@ -41,10 +41,10 @@ class Subsession(BaseSubsession):
 class Group(BaseGroup):
     item_value = models.FloatField(initial = 0)
     def set_values(self):
-        for player in self.get_players():
-            player.hint = round(R.random(), 3)
-            player.item_value += player.hint
-        player.item_value = round((player.item_value/2), 3)
+        for players in self.get_players():
+            players.hint = round(R.random(), 3)
+            self.item_value += players.hint
+        self.item_value = round((self.item_value/2), 3)
     def set_payoffs(self):
         highest = 0
         for player in self.get_players():
@@ -53,8 +53,9 @@ class Group(BaseGroup):
         for player in self.get_players():
             if player.bid == highest:
                 player.win = True
-                player.payoff = player.item_value - player.bid
-            player.partner_value = player.get_others_in_group()[0].item_value
+                print(self.item_value)
+                player.payoff = self.item_value - player.bid
+            player.partner_value = player.get_others_in_group()[0].hint
             player.partner_bid = player.get_others_in_group()[0].bid
 
 class Player(BasePlayer):

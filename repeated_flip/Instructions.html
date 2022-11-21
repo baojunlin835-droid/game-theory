@@ -1,0 +1,52 @@
+{{ block title }}
+    Instructions
+{{ endblock }}
+
+{{ block content }}
+
+    <p>
+        In this game, you will be paired with another player and both of you will be assigned either Player 1 or Player 2. You will play for a random number of rounds. After each round, there is a 50% probability that the game will continue for at least another round. In each round you and the other player will simultaneously choose 1 or 2. The payoffs for each choice are described in the matrix below.
+    </p>
+
+    <table style="margin-left:auto;margin-right:auto; width:100%">
+        <tr>
+            <th>&nbsp;</th>
+            <th scope="colgroup" style="text-align: center; border-bottom: 5px solid black" colspan="3">Player 2</th>
+        </tr>
+        <tr>
+            <th scope="rowgroup" style="text-align: center; border-right: 5px solid black" rowspan="5">Player 1</th>
+        </tr>
+        <tr>
+            <th style="border-right: 2px solid #ddd; border-bottom: 2px solid #ddd">&nbsp;</th>
+            <th style="text-align: center; border-bottom: 2px solid #ddd; border-right: 2px solid #ddd">1</th>
+            <th style="text-align: center; border-bottom: 2px solid #ddd; border-right: 5px solid black">2</th>
+        </tr>
+        <tr>
+            <th style="text-align: center; border-bottom: 2px solid #ddd; border-right: 2px solid #ddd">1</th>
+            <td style="text-align: center;"> (32, 32) </td>
+            <td style="text-align: center; border-right: 5px solid black"> (12, 50) </td>
+        </tr>
+        <tr>
+            <th style="text-align: center; border-bottom: 5px solid black; border-right: 2px solid #ddd">2</th>
+            <td style="text-align: center; border-bottom: 5px solid black"> (50, 12) </td>
+            <td style="text-align: center; border-bottom: 5px solid black; border-right: 5px solid black"> (25, 25) </td>
+        </tr>
+    </table>
+
+    <style>
+        th, td {
+            padding: 15px;
+        }
+        td {
+            border-right: 2px solid #ddd;
+            border-bottom: 2px solid #ddd;
+        }
+    </style>
+
+    <br>
+
+
+    {{ formfields }}
+    {{ next_button }}
+
+{{ endblock }}

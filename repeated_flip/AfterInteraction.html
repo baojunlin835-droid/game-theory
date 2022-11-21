@@ -1,0 +1,22 @@
+{{ block title }}
+    Results of Round {{ group.round_num }}
+{{ endblock }}
+
+{{ block content }}
+
+    <p>
+        Your payout that round was {{ player.round_payout }}.
+    </p>
+    
+    <p>
+        Your total payout so far is {{ player.total_payout }}.
+    </p>
+
+    <p>
+        There is a 50% of repeating another round. Click next to move foward.
+    </p>
+    
+
+    {{ next_button }}
+
+{{ endblock }}

@@ -85,7 +85,7 @@ class Player(BasePlayer):
                 }
             }
             self.payoff = payoff[p1.decision][p2.decision][index]
-        self.partner_decision = p.get_others_in_group()[0].decision
+        self.partner_decision = self.get_others_in_group()[0].decision
 
 def custom_export(players):
     # header row

@@ -99,10 +99,10 @@ SESSION_CONFIGS = [
         'doc': """The 'players_per_group' variable is configurable and has a default value of 5."""
     },
     {
-        'name': 'repeatedFlip',
+        'name': 'repeated_flip',
         'display_name': 'Chapter 10: Repeated Game of Random Length',
         'num_demo_participants': 4,
-        'app_sequence': ['repeatedFlip']
+        'app_sequence': ['repeated_flip']
     },
     {
         'name': 'acquiring',
@@ -145,10 +145,10 @@ SESSION_CONFIGS = [
         'app_sequence': ['cooperative']
     },
     {
-        'name': 'coalition',
-        'display_name': 'Chapter 16: Coalition Formation Game',
-        'num_demo_participants': 3,
-        'app_sequence': ['coalition']
+        'name': 'coalition_formation',
+       'display_name': 'Chapter 16: Coalition Formation Game',
+       'num_demo_participants': 3,
+        'app_sequence': ['coalition_formation']
     },
     {
         'name': 'matching',

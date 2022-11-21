@@ -12,7 +12,7 @@ class ProposerOffer(Page):
     form_fields = ['offer']
 
     def is_displayed(self):
-        return self.player.role == 'Proposer'
+        return self.player.field_maybe_none("role") == 'Proposer'
 
 
 class ResponderWaitPage(WaitPage):
@@ -20,7 +20,7 @@ class ResponderWaitPage(WaitPage):
     body_text = 'For this game, you are the responder. Please wait for the proposer to make their offer.'
 
     def is_displayed(self):
-        return self.player.role == 'Responder'
+        return self.player.field_maybe_none("role") == 'Responder'
 
 
 class ResponderChoice(Page):
@@ -28,7 +28,7 @@ class ResponderChoice(Page):
     form_fields = ['responder_choice']
 
     def is_displayed(self):
-        return self.player.role == 'Responder'
+        return self.player.field_maybe_none("role") == 'Responder'
 
 
 class ResponderCounter(Page):
@@ -36,7 +36,7 @@ class ResponderCounter(Page):
     form_fields = ['counter']
 
     def is_displayed(self):
-        return not self.group.responder_choice and self.round_number > 2 and self.player.role == 'Responder'
+        return not self.group.field_maybe_none("responder_choice") and self.round_number > 2 and self.player.field_maybe_none("role") == 'Responder'
 
 
 class ProposerWaitPage(WaitPage):
@@ -44,7 +44,7 @@ class ProposerWaitPage(WaitPage):
     body_text = 'Please wait for the responder to make their decision.'
 
     def is_displayed(self):
-        return not self.group.responder_choice and self.round_number > 2 and self.player.role == 'Proposer'
+        return not self.group.field_maybe_none("responder_choice") and self.round_number > 2 and self.player.field_maybe_none("role") == 'Proposer'
 
 
 class ProposerChoice(Page):
@@ -52,7 +52,7 @@ class ProposerChoice(Page):
     form_fields = ['proposer_choice']
 
     def is_displayed(self):
-        return not self.group.responder_choice and self.round_number > 2 and self.player.role == 'Proposer'
+        return not self.group.field_maybe_none("responder_choice") and self.round_number > 2 and self.player.field_maybe_none("role") == 'Proposer'
 
 
 class ResultsWaitPage(WaitPage):
@@ -68,8 +68,8 @@ class Results(Page):
 
     def vars_for_template(self):
         opponent = self.player.other_player()
-        choice = 'accept' if self.group.responder_choice else 'reject'
-        counter = 'accept' if self.group.proposer_choice else 'reject'
+        choice = 'accept' if self.group.field_maybe_none("responder_choice") else 'reject'
+        counter = 'accept' if self.group.field_maybe_none("proposer_choice") else 'reject'
         return {
             'opponent': opponent,
             'choice': choice,
