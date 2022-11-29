@@ -268,7 +268,7 @@ DEMO_PAGE_INTRO_HTML = 'Links for testing and demonstration. <br/> To launch a r
 
 SECRET_KEY = 'cv^w#tgt^!9@roz8uu(z%3lys64p^2=a*_%7xg(e#i^kxe%_#f'
 
-OTREE_AUTH_LEVEL = "DEMO"
+OTREE_AUTH_LEVEL = DEMO
 
 # if an app is included in SESSION_CONFIGS, you don't need to list it here
 INSTALLED_APPS = ['otree']
