@@ -266,9 +266,11 @@ ADMIN_PASSWORD = 'SET_PASSWORD_HERE'
 
 DEMO_PAGE_INTRO_HTML = 'Links for testing and demonstration. <br/> To launch a real study, either create persistent links by setting up a room, or create a session through the sessions page.'
 
-SECRET_KEY = 'cv^w#tgt^!9@roz8uu(z%3lys64p^2=a*_%7xg(e#i^kxe%_#f'
+SECRET_KEY = 'asdfk3i3vnaasp9393nansadf;lk1'
 
-OTREE_AUTH_LEVEL = DEMO
+OTREE_AUTH_LEVEL = 'STUDY'
+
+ACCESS_CODE_FOR_DEFAULT_SESSION = 'Kemba'
 
 # if an app is included in SESSION_CONFIGS, you don't need to list it here
 INSTALLED_APPS = ['otree']
