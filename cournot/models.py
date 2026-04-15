@@ -39,7 +39,8 @@ class Group(BaseGroup):
             self.price = 0
         for p in players:
             p.opponent_production = p.get_others_in_group()[0].produce
-            p.profit = p.produce * (self.price - 10)
+            p.profit = p.produce * (self.price - 1)
+            p.payoff = p.profit
 
 
 

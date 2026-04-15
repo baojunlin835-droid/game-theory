@@ -1,0 +1,60 @@
+# Python缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# oTree数据库
+db.sqlite3
+
+# 依赖目录
+node_modules/
+
+# IDE配置
+.vscode/
+.idea/
+
+# 压缩���
+*.zip
+*.otreezip
+
+# 临时文件
+*.log
+
+# 本地配置文件（如果包含敏感信息）
+# local_settings.py
+
+# 编译文件
+*.pyc
+
+# 测试文件
+test_*.py
+*_demo.py
+*_practice.py
+indent_practice.py
+simple_test.py
+check_server.py
+download_interviews.py
+generate_pdf*.py
+
+# 脚本文件
+*.bat
+*.ps1
+otree
+
+# 备份文件夹
+fixcournot/
+fixfirstprice/
+minimum_backup/
+minimum_leader/
+minimum_message/
+staghunt_chat/
+
+# 中文指南（可选，如果不想上传）
+# *.md
+# VSCode运行指南.md
+# 囚徒困境到实际运行.md
+# 囚徒环境代码执行流程.md
+# 囚徒操作指南.md
+# 调试版本使用指南.md
+# 调试版本组件说明.md

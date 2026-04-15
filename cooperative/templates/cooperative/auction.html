@@ -90,31 +90,66 @@
           <script>
             document.getElementById("next").style.display = "none";
 
-
             let history = document.getElementById('history');
             let give = document.getElementById('give');
             let keep = document.getElementById('keep');
             let sendbutton = document.getElementById('sendbutton');
 
+            // 获取当前玩家ID
+            const myPlayerId = {{ player.id_in_group }};
+
+            // 页面加载时的调试信息
+            console.log('=== 页面加载完成 ===');
+            console.log('我的玩家ID:', myPlayerId);
+            console.log('我的彩票价值:', {{ player.lottery_value }});
+            console.log('liveRecv函数是否定义:', typeof liveRecv);
 
             function liveRecv(data){
-              console.log(liveRecv)
-              if (data == 'game_finished'){
-                  document.getElementById("next").click();
-                  }
-              if(data == 'error'){
-                  window.alert("Lottery split not equal to 100 total tickets!");
-                }
-              else{
-              document.getElementById("proposal").innerHTML = 'NEW PROPOSAL! \n Player two offered a lottery ticket split of ' + data[0]+'/'+data[1]+', meaning player two would keep '+data[0]+' tickets, and that you would receive '+data[1]+' tickets.';
-            }
+              console.log('=== liveRecv被调用 ===');
+              console.log('收到原始数据:', data);
+              console.log('数据类型:', typeof data);
+              console.log('数据��否为null:', data === null);
+              console.log('数据是否为undefined:', data === undefined);
 
+              if (data == 'game_finished'){
+                  console.log('处理: 游戏结束');
+                  document.getElementById("next").click();
+              }
+              else if (typeof data === 'object' && data !== null && data.type === 'error'){
+                  console.log('处理: 错误消息 -', data.message);
+                  window.alert(data.message);
+              }
+              else if (typeof data === 'object' && data !== null && data.type === 'proposal'){
+                  console.log('处理: 提案消息');
+                  console.log('发送者:', data.sender);
+                  console.log('保留:', data.keep);
+                  console.log('给予:', data.give);
+                  // 显示新的提案，包含发送者信息
+                  let senderText = data.sender === 1 ? '玩家1' : '玩家2';
+                  let youText = data.sender === myPlayerId ? '你' : '对方';
+                  let proposalText = `新提案！\n${senderText}提议门票分配方案：\n${senderText}保留 ${data.keep} 张门票，${youText}获得 ${data.give} 张门票。`;
+                  console.log('提案文本:', proposalText);
+                  document.getElementById("proposal").innerText = proposalText;
+              }
+              else if (Array.isArray(data)){
+                  console.log('处理: 旧格式数组数据');
+                  document.getElementById("proposal").innerHTML = 'NEW PROPOSAL! \n Player two offered a lottery ticket split of ' + data[0]+'/'+data[1]+', meaning player two would keep '+data[0]+' tickets, and that you would receive '+data[1]+' tickets.';
+              }
+              else {
+                  console.log('⚠️ 收到未知格式的数据:', data);
+                  console.log('⚠️ 数据详情:', JSON.stringify(data));
+              }
 
             }
               sendbutton.onclick = function (){
-                  window.alert("Offer sent. You may still edit/create a new offer.");
-                  console.log(liveSend)
-                  liveSend([keep.value, give.value]);
+                  let keepValue = parseInt(keep.value) || 0;
+                  let giveValue = parseInt(give.value) || 0;
+                  console.log('=== 发送提案 ===');
+                  console.log('保留值:', keepValue);
+                  console.log('给予值:', giveValue);
+                  console.log('发送数组:', [keepValue, giveValue]);
+                  liveSend([keepValue, giveValue]);
+                  console.log('✓ liveSend已调用');
                 }
         </script>
 {% endblock %}

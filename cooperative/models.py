@@ -38,25 +38,40 @@ class Subsession(BaseSubsession):
 
 
 class Group(BaseGroup):
-    def live_auction(self, id_in_group, data):
-        if data == 'game_finished':
-            if id_in_group == 1:
-                self.get_player_by_id(1).keep = int(self.get_player_by_id(2).give)
-                self.get_player_by_id(1).give = int(self.get_player_by_id(2).keep)
-            elif id_in_group == 2:
-                self.get_player_by_id(2).keep = int(self.get_player_by_id(1).give)
-                self.get_player_by_id(2).give = int(self.get_player_by_id(1).keep)
-            return {0: data}
-        if(int(data[0])+int(data[1]) != 100):
-            return{id_in_group: 'error'}
-        elif id_in_group == 1:
-            self.get_player_by_id(1).keep = int(data[0])
-            self.get_player_by_id(1).give = int(data[1])
-            return {2: data}
-        elif id_in_group == 2:
-            self.get_player_by_id(2).keep = int(data[0])
-            self.get_player_by_id(2).give = int(data[1])
-            return {1: data}
+    def live_auction(self, player, data):
+        # Simple version - just echo back
+        print('Method called')
+        print('Data:', data)
+
+        try:
+            if data == 'game_finished':
+                return {1: 'game_finished', 2: 'game_finished'}
+
+            if isinstance(data, list) and len(data) == 2:
+                keep_val = int(data[0])
+                give_val = int(data[1])
+
+                # 验证数据有效性
+                if keep_val < 0 or give_val < 0:
+                    return {player.id_in_group: {'type': 'error', 'message': '门票数量不能为负数'}}
+                if keep_val + give_val > 100:
+                    return {player.id_in_group: {'type': 'error', 'message': '门票总数不能超过100'}}
+
+                # Send to other player
+                if player.id_in_group == 1:
+                    player.keep = keep_val
+                    player.give = give_val
+                    return {2: {'type': 'proposal', 'sender': 1, 'keep': keep_val, 'give': give_val}}
+                else:
+                    player.keep = keep_val
+                    player.give = give_val
+                    return {1: {'type': 'proposal', 'sender': 2, 'keep': keep_val, 'give': give_val}}
+
+            return {player.id_in_group: {'type': 'error', 'message': 'Invalid data'}}
+        except Exception as e:
+            print(f'Error in live_auction: {e}')
+            return {player.id_in_group: {'type': 'error', 'message': f'服务器错误: {str(e)}'}}
+
     def set_payoffs(self):
         players = self.get_players()
         for p in players:
@@ -70,7 +85,7 @@ class Group(BaseGroup):
 class Player(BasePlayer):
 
     def live_auction(self, data):
-        return self.group.live_auction(self.id_in_group, data)
+        return self.group.live_auction(self, data)
 
 
     my_page_timeout_seconds = models.IntegerField(initial = 300)

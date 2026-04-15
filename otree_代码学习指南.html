@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>oTree 代码学习指南</title>
+    <style>
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+        h1 {
+            color: #2c5282;
+            text-align: center;
+            border-bottom: 3px solid #2c5282;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #2c5282;
+            margin-top: 30px;
+            background-color: #e6f3ff;
+            padding: 10px;
+            border-left: 5px solid #2c5282;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        th {
+            background-color: #2c5282;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        .intro {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .tips {
+            background-color: #fffacd;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #ffd700;
+            margin: 20px 0;
+        }
+        @media print {
+            body {
+                margin: 0;
+            }
+            h2 {
+                page-break-before: always;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #2c5282;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .print-btn:hover {
+            background-color: #1a365d;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">打印/保存为PDF</button>
+
+    <h1>oTree 游戏理论与行为经济学项目代码学习指南</h1>
+
+    <div class="intro">
+        <h3>📚 学习阶段说明</h3>
+        <ul>
+            <li><b>阶段0</b>: 环境配置和基础练习</li>
+            <li><b>阶段1</b>: 基础博弈理论入门</li>
+            <li><b>阶段2</b>: 策略互动与拍卖</li>
+            <li><b>阶段3</b>: 合作与信任博弈</li>
+            <li><b>阶段4</b>: 高级与专用博弈</li>
+        </ul>
+    </div>
+
+    <h2>阶段0: 基础准备</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>游戏名称</th>
+                <th>游戏类型</th>
+                <th>文件路径</th>
+                <th>学习说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>oTree基础练习</td>
+                <td>环境配置</td>
+                <td>otree_session_practice.py<br/>otree_session_practice_simple.py<br/>otree_session_practice_v2.py</td>
+                <td>环境搭建与框架理解</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>阶段1: 基础博弈理论入门</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>游戏名称</th>
+                <th>游戏类型</th>
+                <th>文件路径</th>
+                <th>学习说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>囚徒困境</td>
+                <td>经典博弈</td>
+                <td>prisoner/__init__.py<br/>prisoner/models.py<br/>prisoner/pages.py<br/>prisoner/tests.py<br/>prisoner/models_debug.py<br/>prisoner/pages_debug.py<br/>prisoner/prisoner_standalone.py</td>
+                <td><b>最经典博弈</b>，文件最全，建议从这开始</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>鹰鸽博弈</td>
+                <td>冲突博弈</td>
+                <td>hawk_dove/__init__.py<br/>hawk_dove/models.py<br/>hawk_dove/pages.py<br/>hawk_dove/tests.py</td>
+                <td>理解冲突与和解策略</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>猎鹿博弈</td>
+                <td>合作博弈</td>
+                <td>staghunt/__init__.py<br/>staghunt/models.py<br/>staghunt/pages.py<br/>staghunt/tests.py</td>
+                <td>协调博弈基础</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>抛硬币博弈</td>
+                <td>零和博弈</td>
+                <td>pennies/__init__.py<br/>pennies/models.py<br/>pennies/pages.py<br/>pennies/tests.py</td>
+                <td>零和博弈入门</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>阶段2: 策略互动与拍卖</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>游戏名称</th>
+                <th>游戏类型</th>
+                <th>文件路径</th>
+                <th>学习说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>5</td>
+                <td>古诺博弈</td>
+                <td>寡头竞争</td>
+                <td>cournot/__init__.py<br/>cournot/models.py<br/>cournot/pages.py<br/>cournot/tests.py</td>
+                <td>产量竞争模型</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>价格竞争</td>
+                <td>价格竞争</td>
+                <td>priceComp/__init__.py<br/>priceComp/models.py<br/>priceComp/pages.py<br/>priceComp/tests.py</td>
+                <td>伯特兰竞争模型</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>第一价格拍卖</td>
+                <td>拍卖理论</td>
+                <td>firstPrice/__init__.py<br/>firstPrice/models.py<br/>firstPrice/pages.py<br/>firstPrice/tests.py</td>
+                <td>独立私人价值拍卖</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>第二价格拍卖</td>
+                <td>拍卖理论</td>
+                <td>secondPrice/__init__.py<br/>secondPrice/models.py<br/>secondPrice/pages.py<br/>secondPrice/tests.py</td>
+                <td>维克里拍卖机制</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>共同价值拍卖</td>
+                <td>拍卖理论</td>
+                <td>firstPrice_common/__init__.py<br/>firstPrice_common/models.py<br/>firstPrice_common/pages.py<br/>firstPrice_common/tests.py</td>
+                <td>赢家诅咒问题</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>阶段3: 合作与信任博弈</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>游戏名称</th>
+                <th>游戏类型</th>
+                <th>文件路径</th>
+                <th>学习说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>10</td>
+                <td>信任博弈</td>
+                <td>社会偏好</td>
+                <td>trust/__init__.py<br/>trust/models.py<br/>trust/pages.py<br/>trust/tests.py</td>
+                <td>信任与互惠行为</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>最后通牒博弈</td>
+                <td>社会偏好</td>
+                <td>ultimatum/__init__.py<br/>ultimatum/models.py<br/>ultimatum/pages.py<br/>ultimatum/tests.py</td>
+                <td>公平与拒绝行为</td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>自愿贡献</td>
+                <td>公共品</td>
+                <td>voluntary/__init__.py<br/>voluntary/models.py<br/>voluntary/pages.py<br/>voluntary/tests.py</td>
+                <td>搭便车问题</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>惩罚博弈</td>
+                <td>公共品</td>
+                <td>punishment/__init__.py<br/>punishment/models.py<br/>punishment/pages.py<br/>punishment/tests.py</td>
+                <td>有惩罚的公共品</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>要挟博弈</td>
+                <td>合约理论</td>
+                <td>holdup/__init__.py<br/>holdup/models.py<br/>holdup/pages.py<br/>holdup/tests.py</td>
+                <td>投资与专用性资产</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>阶段4: 高级与专用博弈</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>序号</th>
+                <th>游戏名称</th>
+                <th>游戏类型</th>
+                <th>文件路径</th>
+                <th>学习说明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>15</td>
+                <td>美丽竞赛</td>
+                <td>猜测博弈</td>
+                <td>beautyContest/__init__.py<br/>beautyContest/models.py<br/>beautyContest/pages.py<br/>beautyContest/tests.py</td>
+                <td>等级化信念</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td>孔多塞投票</td>
+                <td>投票理论</td>
+                <td>condorcet/__init__.py<br/>condorcet/models.py<br/>condorcet/pages.py<br/>condorcet/tests.py</td>
+                <td>投票悖论</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td>投票博弈</td>
+                <td>投票理论</td>
+                <td>voter/__init__.py<br/>voter/models.py<br/>voter/pages.py<br/>voter/tests.py</td>
+                <td>投票参与决策</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>参与博弈</td>
+                <td>参与决策</td>
+                <td>participation/__init__.py<br/>participation/models.py<br/>participation/pages.py<br/>participation/tests.py</td>
+                <td>参与成本分析</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td>匹配博弈</td>
+                <td>市场设计</td>
+                <td>matching/__init__.py<br/>matching/models.py<br/>matching/pages.py<br/>matching/tests.py</td>
+                <td>双边匹配理论</td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td>劳动力市场</td>
+                <td>市场设计</td>
+                <td>jobMarket/__init__.py<br/>jobMarket/models.py<br/>jobMarket/pages.py<br/>jobMarket/tests.py</td>
+                <td>搜索与匹配</td>
+            </tr>
+            <tr>
+                <td>21</td>
+                <td>战斗博弈</td>
+                <td>战争冲突</td>
+                <td>battle/__init__.py<br/>battle/models.py<br/>battle/pages.py<br/>battle/tests.py</td>
+                <td>战争成本分析</td>
+            </tr>
+            <tr>
+                <td>22</td>
+                <td>合作博弈</td>
+                <td>谈判理论</td>
+                <td>cooperative/__init__.py<br/>cooperative/models.py<br/>cooperative/pages.py<br/>cooperative/tests.py</td>
+                <td>纳什谈判解</td>
+            </tr>
+            <tr>
+                <td>23</td>
+                <td>最小值博弈</td>
+                <td>协调博弈</td>
+                <td>minimum/__init__.py<br/>minimum/models.py<br/>minimum/pages.py<br/>minimum/tests.py</td>
+                <td>最小协调游戏</td>
+            </tr>
+            <tr>
+                <td>24</td>
+                <td>池博弈</td>
+                <td>风险分担</td>
+                <td>pool/__init__.py<br/>pool/models.py<br/>pool/pages.py<br/>pool/tests.py</td>
+                <td>风险共担机制</td>
+            </tr>
+            <tr>
+                <td>25</td>
+                <td>旅行者博弈</td>
+                <td>诚实机制</td>
+                <td>traveler/__init__.py<br/>traveler/models.py<br/>traveler/pages.py<br/>traveler/tests.py</td>
+                <td>诚实激励设计</td>
+            </tr>
+            <tr>
+                <td>26</td>
+                <td>领跑者博弈</td>
+                <td>政治竞争</td>
+                <td>frontrunner/__init__.py<br/>frontrunner/models.py<br/>frontrunner/pages.py<br/>frontrunner/tests.py</td>
+                <td>选举竞争模型</td>
+            </tr>
+            <tr>
+                <td>27</td>
+                <td>收购博弈</td>
+                <td>企业并购</td>
+                <td>acquiring/__init__.py<br/>acquiring/models.py<br/>acquiring/pages.py<br/>acquiring/tests.py</td>
+                <td>并购策略分析</td>
+            </tr>
+            <tr>
+                <td>28</td>
+                <td>标准形式博弈</td>
+                <td>一般博弈</td>
+                <td>normalForm/__init__.py<br/>normalForm/models.py<br/>normalForm/pages.py<br/>normalForm/tests.py</td>
+                <td>博弈一般表示</td>
+            </tr>
+            <tr>
+                <td>29</td>
+                <td>十一博弈</td>
+                <td>特定博弈</td>
+                <td>eleven/__init__.py<br/>eleven/models.py<br/>eleven/pages.py<br/>eleven/tests.py</td>
+                <td>特定数值博弈</td>
+            </tr>
+            <tr>
+                <td>30</td>
+                <td>奥尼尔博弈</td>
+                <td>策略互动</td>
+                <td>oneill/__init__.py<br/>oneill/models.py<br/>oneill/pages.py<br/>oneill/tests.py</td>
+                <td>奥尼尔策略模型</td>
+            </tr>
+            <tr>
+                <td>31</td>
+                <td>NCT博弈</td>
+                <td>特定博弈</td>
+                <td>nct/__init__.py<br/>nct/models.py<br/>nct/pages.py<br/>nct/tests.py</td>
+                <td>NCT特定模型</td>
+            </tr>
+            <tr>
+                <td>32</td>
+                <td>重复抛硬币</td>
+                <td>重复博弈</td>
+                <td>repeated_flip/__init__.py<br/>repeated_flip/models.py<br/>repeated_flip/pages.py<br/>repeated_flip/tests.py</td>
+                <td>重复互动理论</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>根目录独立文件</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>文件名</th>
+                <th>用途</th>
+                <th>建议学习时间</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>manage.py</td>
+                <td>Django项目管理</td>
+                <td>随时参考</td>
+            </tr>
+            <tr>
+                <td>otree_session_practice.py</td>
+                <td>oTree会话练习框架</td>
+                <td><b>最先学习</b></td>
+            </tr>
+            <tr>
+                <td>otree_session_practice_simple.py</td>
+                <td>简化版会话练习</td>
+                <td>第0步</td>
+            </tr>
+            <tr>
+                <td>otree_session_practice_v2.py</td>
+                <td>会话练习版本2</td>
+                <td>第0步</td>
+            </tr>
+            <tr>
+                <td>my_first.py</td>
+                <td>个人练习文件</td>
+                <td>随时参考</td>
+            </tr>
+            <tr>
+                <td>my_practice.py</td>
+                <td>个人练习文件</td>
+                <td>随时参考</td>
+            </tr>
+            <tr>
+                <td>test_player_class.py</td>
+                <td>玩家类测试</td>
+                <td>学完基础后</td>
+            </tr>
+            <tr>
+                <td>simple_test.py</td>
+                <td>简单测试文件</td>
+                <td>随时参考</td>
+            </tr>
+            <tr>
+                <td>indent_practice.py</td>
+                <td>缩进练习</td>
+                <td>入手阶段</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="tips">
+        <h3>💡 学习建议</h3>
+        <ol>
+            <li><b>从囚徒困境（prisoner）开始</b>：这是最经典、文件最全的博弈，包含了完整版本和调试版本。</li>
+            <li><b>理解文件结构</b>：每个游戏通常包含 <code>__init__.py</code>, <code>models.py</code>, <code>pages.py</code>, <code>tests.py</code>。</li>
+            <li><b>循序渐进</b>：按照阶段0→阶段1→阶段2→阶段3→阶段4的顺序学习。</li>
+            <li><b>实践为主</b>：每学完一个游戏，尝试运行并修改参数观察结果。</li>
+        </ol>
+    </div>
+
+    <script>
+        // 自动提示用户如何保存为PDF
+        window.onload = function() {
+            setTimeout(function() {
+                alert('欢迎查看oTree代码学习指南！\n\n如需保存为PDF：\n1. 点击右上角的"打印/保存为PDF"按钮\n2. 在打印对话框中选择"另存为PDF"或"Microsoft Print to PDF"\n3. 点击保存即可\n\n建议在打印设置中勾选"背景图形"以获得更好的显示效果。');
+            }, 500);
+        };
+    </script>
+</body>
+</html>

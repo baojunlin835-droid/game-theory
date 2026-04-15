@@ -31,9 +31,9 @@ class Group(BaseGroup):
 
 class Player(BasePlayer):
     decision = models.StringField(
-        choices=['Confess', 'Remain silent'],
+        choices=['坦白', '保持沉默'],
         widget=widgets.RadioSelect,
-        label='Please choose to confess or remain silent.'
+        label='请选择坦白或保持沉默。'
     )
     partner_decision = models.StringField()
 
@@ -42,15 +42,15 @@ class Player(BasePlayer):
 
     def set_payoff(self):
         payoff = {
-            'Confess':
+            '坦白':
                 {
-                    'Confess': 5,
-                    'Remain silent': 0
+                    '坦白': 5,
+                    '保持沉默': 0
                 },
-            'Remain silent':
+            '保持沉默':
                 {
-                    'Confess': 10,
-                    'Remain silent': 1
+                    '坦白': 10,
+                    '保持沉默': 1
                 }
         }
 

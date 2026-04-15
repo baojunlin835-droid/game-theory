@@ -10,5 +10,12 @@
   You produced {{player.produce}} units, and your opponent produced {{ player.opponent_production}} units. As a result, your product had a market price of {{group.price}}, and you collected a total profit of {{ player.profit }}.
   </p>
 
+{% if last_round %}
+  <div style="background-color: #f0f0f0; padding: 20px; border-radius: 10px; margin-top: 20px;">
+    <h3>Final Results</h3>
+    <p><strong>Your total payment for all rounds: {{ player.participant.payoff }}</strong></p>
+  </div>
+{% endif %}
+
     {% next_button %}
 {% endblock %}

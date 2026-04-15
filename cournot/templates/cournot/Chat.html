@@ -1,0 +1,20 @@
+{% extends "global/Page.html" %}
+{% load otree %}
+
+{% block title %}
+    Chat with Opponent
+{% endblock %}
+
+{% block content %}
+    <p>
+        使用下面的聊天窗口与您的对手交流，讨论本回合的生产策略。
+    </p>
+    <p>
+        您是 <strong>玩家 {{ player.id_in_group }}</strong>
+    </p>
+
+    {{ chat nickname=chat_nickname channel=chat_channel }}
+
+    <br>
+    {% next_button %}
+{% endblock %}

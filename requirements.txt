@@ -1,5 +1,6 @@
--r requirements_base.txt
-otree>=5.9.8
-sentry-sdk>=0.20.0,<0.21.0
-numpy==1.21.4
-psycopg2==2.8.6
+# oTree-may-overwrite-this-file
+# IF YOU MODIFY THIS FILE, remove these comments.
+# otherwise, oTree will automatically overwrite it.
+otree==6.0.12
+psycopg2>=2.8.4
+sentry-sdk>=0.7.9
